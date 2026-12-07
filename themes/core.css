@@ -233,6 +233,8 @@ html[data-lc-theme] [class~="dark:text-dark-lc-icon-primary"] {
 html[data-lc-theme] .flexlayout__tab [class~="bg-layer-01"],
 html[data-lc-theme] .flexlayout__tab [class~="bg-layer-1"],
 html[data-lc-theme] .flexlayout__tab [class~="dark:bg-dark-layer-1"],
+html[data-lc-theme] .flexlayout__tab [class~="bg-overlay-1"],
+html[data-lc-theme] .flexlayout__tab [class~="dark:bg-dark-overlay-1"],
 html[data-lc-theme] #__next [class~="bg-sd-background-gray"] {
   background-color: transparent !important;
 }
@@ -367,7 +369,7 @@ html[data-lc-theme]:not([data-lc-theme="anime"]):not([data-lc-theme="game"]) .fl
 }
 html[data-lc-theme]:not([data-lc-theme="anime"]):not([data-lc-theme="game"]) .flexlayout__tabset:has(#editor),
 html[data-lc-theme]:not([data-lc-theme="anime"]):not([data-lc-theme="game"]) .pane-code.flexlayout__tabset {
-  background-color: color-mix(in srgb, var(--lc-editor-bg, var(--lc-bg2)) var(--lc-editor-opacity, 100%), transparent) !important;
+  background-color: color-mix(in srgb, var(--lc-bg2) var(--lc-editor-opacity, 100%), transparent) !important;
 }
 html[data-lc-theme]:not([data-lc-theme="anime"]) .flexlayout__tab {
   background-color: transparent !important;
@@ -379,7 +381,7 @@ html[data-lc-theme]:not([data-lc-theme="anime"]) #editor {
 html[data-lc-theme] .flexlayout__tabset_header,
 html[data-lc-theme] .flexlayout__tabset_tabbar_outer,
 html[data-lc-theme] .flexlayout__tabset_tabbar_inner {
-  background-color: var(--lc-bg1) !important;
+  background-color: color-mix(in srgb, var(--lc-bg1) var(--lc-container-opacity, 100%), transparent) !important;
   border-color: var(--lc-hairline) !important;
 }
 
@@ -463,7 +465,7 @@ html[data-lc-theme] .monaco-editor {
 
 /* #editor wraps the toolbar row, Monaco and the "Saved / Ln, Col" footer */
 html[data-lc-theme]:not(:has(.flexlayout__tabset #editor)) #editor {
-  background-color: var(--lc-editor-bg, transparent) !important;
+  background-color: color-mix(in srgb, var(--lc-bg2) var(--lc-editor-opacity, 100%), transparent) !important;
 }
 
 /* -- problem prose: measure, leading and face are part of the theme -------- */

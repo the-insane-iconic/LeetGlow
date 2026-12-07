@@ -2,7 +2,7 @@
 html[data-lct-enabled='true'],
 html[data-lct-enabled='true'] body {
   --lct-radius: 14px;
-  --lct-glass: color-mix(in srgb, var(--lct-surface) 76%, transparent);
+  --lct-glass: color-mix(in srgb, var(--lct-surface) var(--lc-container-opacity, 76%), transparent);
   --lct-glass-strong: color-mix(in srgb, var(--lct-surface) 90%, transparent);
   --lct-hairline: var(--lct-border);
   --lct-soft: color-mix(in srgb, var(--lct-accent) 18%, transparent);
@@ -192,12 +192,25 @@ html[data-lct-enabled='true'] .flexlayout__layout {
   background-color: transparent !important;
 }
 html[data-lct-enabled='true'] .flexlayout__tabset {
-  background-color: color-mix(in srgb, var(--lct-surface) 60%, transparent) !important;
+  background-color: color-mix(in srgb, var(--lct-surface) var(--lc-container-opacity, 60%), transparent) !important;
+}
+html[data-lct-enabled='true'] .flexlayout__tabset:has(#editor),
+html[data-lct-enabled='true'] .pane-code.flexlayout__tabset {
+  background-color: color-mix(in srgb, var(--lct-surface) var(--lc-editor-opacity, 75%), transparent) !important;
+}
+html[data-lct-enabled='true']:not(:has(.flexlayout__tabset #editor)) #editor {
+  background-color: color-mix(in srgb, var(--lct-surface) var(--lc-editor-opacity, 75%), transparent) !important;
 }
 html[data-lct-enabled='true'] .flexlayout__tabset_tabbar_outer {
-  background-color: color-mix(in srgb, var(--lct-surface-2) 62%, transparent) !important;
+  background-color: color-mix(in srgb, var(--lct-surface-2) var(--lc-container-opacity, 62%), transparent) !important;
 }
-html[data-lct-enabled='true'] .flexlayout__tab [class~='bg-layer-01'] {
+html[data-lct-enabled='true'] .flexlayout__tab [class~='bg-layer-01'],
+html[data-lct-enabled='true'] .flexlayout__tabset:has(#editor) .flexlayout__tab [class~='bg-layer-1'],
+html[data-lct-enabled='true'] .flexlayout__tabset:has(#editor) .flexlayout__tab [class~='dark:bg-dark-layer-1'],
+html[data-lct-enabled='true'] .flexlayout__tabset:has(#editor) .flexlayout__tab [class*='bg-bg-primary'],
+html[data-lct-enabled='true'] .pane-code .flexlayout__tab [class~='bg-layer-1'],
+html[data-lct-enabled='true'] .pane-code .flexlayout__tab [class~='dark:bg-dark-layer-1'],
+html[data-lct-enabled='true'] .pane-code .flexlayout__tab [class*='bg-bg-primary'] {
   background-color: transparent !important;
 }
 

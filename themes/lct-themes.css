@@ -210,18 +210,29 @@ html[data-lct-theme='paper'] .monaco-editor .view-lines {
   font-weight: 600 !important;
 }
 
-/* Frosted clean high-readability glass backdrop behind editor code */
+/* Frosted clean high-readability glass backdrop behind editor code (controlled by Coding Container Transparency slider) */
+html[data-lct-theme='sakura-dream'] .flexlayout__tabset:has(#editor),
+html[data-lct-theme='sakura-dream'] .pane-code.flexlayout__tabset,
+html[data-lct-theme='sakura-dream']:not(:has(.flexlayout__tabset #editor)) #editor {
+  background-color: color-mix(in srgb, rgb(255, 247, 250) var(--lc-editor-opacity, 94%), transparent) !important;
+}
+html[data-lct-theme='meadow-breeze'] .flexlayout__tabset:has(#editor),
+html[data-lct-theme='meadow-breeze'] .pane-code.flexlayout__tabset,
+html[data-lct-theme='meadow-breeze']:not(:has(.flexlayout__tabset #editor)) #editor {
+  background-color: color-mix(in srgb, rgb(247, 252, 244) var(--lc-editor-opacity, 94%), transparent) !important;
+}
+html[data-lct-theme='paper'] .flexlayout__tabset:has(#editor),
+html[data-lct-theme='paper'] .pane-code.flexlayout__tabset,
+html[data-lct-theme='paper']:not(:has(.flexlayout__tabset #editor)) #editor {
+  background-color: color-mix(in srgb, rgb(251, 248, 241) var(--lc-editor-opacity, 94%), transparent) !important;
+}
 html[data-lct-theme='sakura-dream'] .monaco-editor,
-html[data-lct-theme='sakura-dream'] .monaco-editor .monaco-editor-background {
-  background-color: rgba(255, 247, 250, 0.94) !important;
-}
+html[data-lct-theme='sakura-dream'] .monaco-editor .monaco-editor-background,
 html[data-lct-theme='meadow-breeze'] .monaco-editor,
-html[data-lct-theme='meadow-breeze'] .monaco-editor .monaco-editor-background {
-  background-color: rgba(247, 252, 244, 0.94) !important;
-}
+html[data-lct-theme='meadow-breeze'] .monaco-editor .monaco-editor-background,
 html[data-lct-theme='paper'] .monaco-editor,
 html[data-lct-theme='paper'] .monaco-editor .monaco-editor-background {
-  background-color: rgba(251, 248, 241, 0.94) !important;
+  background-color: transparent !important;
 }
 
 /* Crisp Line Numbers */

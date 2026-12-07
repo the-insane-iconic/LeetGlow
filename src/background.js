@@ -6,6 +6,12 @@
    storage.onChanged, so focus mode flips everywhere at once. The key is
    rebindable at chrome://extensions/shortcuts.
 ============================================================================= */
+const UNINSTALL_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSf8LU0RjFLNPn3PaXM1kbmiPKBtMBaqaQRkUq23td1YusXHPw/viewform?usp=header';
+
+if (chrome.runtime && chrome.runtime.setUninstallURL) {
+  chrome.runtime.setUninstallURL(UNINSTALL_FORM_URL).catch(() => {});
+}
+
 chrome.commands.onCommand.addListener((command) => {
   if (command !== 'toggle-focus') return;
   chrome.storage.local.get('lcFocus', (res) => {
