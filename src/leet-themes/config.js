@@ -57,16 +57,32 @@
     return result;
   }
 
+  function isChromeStorageValid() {
+    try {
+      return typeof chrome !== 'undefined' && Boolean(chrome.runtime && chrome.runtime.id && chrome.storage && chrome.storage.sync);
+    } catch (e) {
+      return false;
+    }
+  }
+
   function areaGet(area, keys) {
-    if (hasChromeStorage) {
+    if (isChromeStorageValid()) {
       return new Promise(function (resolve) {
-        chrome.storage[area].get(keys, function (result) {
-          if (chrome.runtime.lastError) {
-            resolve({});
-          } else {
-            resolve(result || {});
-          }
-        });
+        try {
+          chrome.storage[area].get(keys, function (result) {
+            try {
+              if (chrome.runtime && chrome.runtime.lastError) {
+                resolve({});
+              } else {
+                resolve(result || {});
+              }
+            } catch (e) {
+              resolve({});
+            }
+          });
+        } catch (e) {
+          resolve({});
+        }
       });
     }
     return Promise.resolve().then(function () {
@@ -83,9 +99,13 @@
   }
 
   function areaSet(area, values) {
-    if (hasChromeStorage) {
+    if (isChromeStorageValid()) {
       return new Promise(function (resolve) {
-        chrome.storage[area].set(values, function () { resolve(); });
+        try {
+          chrome.storage[area].set(values, function () { resolve(); });
+        } catch (e) {
+          resolve();
+        }
       });
     }
     Object.keys(values).forEach(function (key) {
@@ -95,9 +115,13 @@
   }
 
   function areaRemove(area, keys) {
-    if (hasChromeStorage) {
+    if (isChromeStorageValid()) {
       return new Promise(function (resolve) {
-        chrome.storage[area].remove(keys, function () { resolve(); });
+        try {
+          chrome.storage[area].remove(keys, function () { resolve(); });
+        } catch (e) {
+          resolve();
+        }
       });
     }
     (Array.isArray(keys) ? keys : [keys]).forEach(function (key) {
@@ -187,7 +211,7 @@
   }
 
   function onSettingsChanged(callback) {
-    if (!hasChromeStorage) {
+    if (!isChromeStorageValid()) {
       window.addEventListener('storage', function (event) {
         if (event.key === 'lct:' + KEYS.settings && event.newValue) {
           try { callback(deepMerge(DEFAULTS, JSON.parse(event.newValue))); } catch (error) { /* ignore */ }
@@ -200,19 +224,31 @@
         callback(deepMerge(DEFAULTS, changes[KEYS.settings].newValue || {}));
       }
     };
-    chrome.storage.onChanged.addListener(listener);
-    return function () { chrome.storage.onChanged.removeListener(listener); };
+    try {
+      chrome.storage.onChanged.addListener(listener);
+    } catch (e) {
+      return function () {};
+    }
+    return function () {
+      try { chrome.storage.onChanged.removeListener(listener); } catch (e) {}
+    };
   }
 
   function onCustomThemesChanged(callback) {
-    if (!hasChromeStorage) return function () {};
+    if (!isChromeStorageValid()) return function () {};
     const listener = function (changes, area) {
       if (area === 'local' && changes[KEYS.customThemes]) {
         callback(changes[KEYS.customThemes].newValue || []);
       }
     };
-    chrome.storage.onChanged.addListener(listener);
-    return function () { chrome.storage.onChanged.removeListener(listener); };
+    try {
+      chrome.storage.onChanged.addListener(listener);
+    } catch (e) {
+      return function () {};
+    }
+    return function () {
+      try { chrome.storage.onChanged.removeListener(listener); } catch (e) {}
+    };
   }
 
   function makeCustomThemeId() {

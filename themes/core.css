@@ -454,6 +454,8 @@ html[data-lc-theme] .flexlayout__outline_rect_edge {
 /* -- editor chrome (syntax comes from inject.js / monaco-ink.js) ----------- */
 html[data-lc-theme] .monaco-editor,
 html[data-lc-theme] .monaco-editor-background,
+html[data-lc-theme] .monaco-editor .monaco-scrollable-element,
+html[data-lc-theme] .monaco-editor .lines-content,
 html[data-lc-theme] .monaco-editor .margin,
 html[data-lc-theme] .monaco-editor .overflow-guard {
   background-color: transparent !important;
@@ -461,6 +463,8 @@ html[data-lc-theme] .monaco-editor .overflow-guard {
 
 html[data-lc-theme] .monaco-editor {
   --vscode-focusBorder: transparent !important;
+  --vscode-editor-background: transparent !important;
+  --vscode-editorGutter-background: transparent !important;
 }
 
 /* #editor wraps the toolbar row, Monaco and the "Saved / Ln, Col" footer */

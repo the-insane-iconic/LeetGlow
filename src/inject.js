@@ -92,7 +92,7 @@
              param:'4a1d48', constant:'d97706', operator:'db2777', regexp:'c026d3',
              tag:'0284c7', attr:'7c3aed', escape:'d97706' },
       colors: {
-        'editor.background':'#fff7fa','editor.foreground':'#2d1527',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#2d1527',
         'editorLineNumber.foreground':'#b088a2','editorLineNumber.activeForeground':'#c026d3',
         'editor.lineHighlightBackground':'#fbe4ee44','editorCursor.foreground':'#c026d3',
         'editor.selectionBackground':'#f472b638','editor.selectionHighlightBackground':'#f472b622',
@@ -106,7 +106,7 @@
              param:'c2dfcb', constant:'fde047', operator:'7fd18b', regexp:'a7f3d0',
              tag:'86efac', attr:'6ee7b7', escape:'fde047' },
       colors: {
-        'editor.background':'#11201a','editor.foreground':'#e8f3e6',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#e8f3e6',
         'editorLineNumber.foreground':'#405c4f','editorLineNumber.activeForeground':'#7fd18b',
         'editor.lineHighlightBackground':'#172a2255','editorCursor.foreground':'#7fd18b',
         'editor.selectionBackground':'#7fd18b33','editor.selectionHighlightBackground':'#7fd18b1f',
@@ -120,7 +120,7 @@
              param:'cbd5e1', constant:'fdba74', operator:'7aa2ff', regexp:'86efac',
              tag:'93c5fd', attr:'c084fc', escape:'fdba74' },
       colors: {
-        'editor.background':'#12151a','editor.foreground':'#e9edf2',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#e9edf2',
         'editorLineNumber.foreground':'#475569','editorLineNumber.activeForeground':'#7aa2ff',
         'editor.lineHighlightBackground':'#181c2355','editorCursor.foreground':'#7aa2ff',
         'editor.selectionBackground':'#7aa2ff33','editor.selectionHighlightBackground':'#7aa2ff1f',
@@ -134,7 +134,7 @@
              param:'d5c4b1', constant:'f59e0b', operator:'e0a86a', regexp:'9cbfa3',
              tag:'fcd34d', attr:'e8b4b8', escape:'f59e0b' },
       colors: {
-        'editor.background':'#241c16','editor.foreground':'#f4e7d3',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#f4e7d3',
         'editorLineNumber.foreground':'#7c6a59','editorLineNumber.activeForeground':'#e0a86a',
         'editor.lineHighlightBackground':'#2d231b55','editorCursor.foreground':'#e0a86a',
         'editor.selectionBackground':'#e0a86a33','editor.selectionHighlightBackground':'#e0a86a1f',
@@ -148,7 +148,7 @@
              param:'bfdbfe', constant:'fde047', operator:'7fb7d8', regexp:'86efac',
              tag:'93c5fd', attr:'d8b4fe', escape:'fde047' },
       colors: {
-        'editor.background':'#162130','editor.foreground':'#e6eef7',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#e6eef7',
         'editorLineNumber.foreground':'#536b85','editorLineNumber.activeForeground':'#7fb7d8',
         'editor.lineHighlightBackground':'#1c2a3c55','editorCursor.foreground':'#7fb7d8',
         'editor.selectionBackground':'#7fb7d833','editor.selectionHighlightBackground':'#7fb7d81f',
@@ -162,7 +162,7 @@
              param:'234233', constant:'d97706', operator:'059669', regexp:'ea580c',
              tag:'2563eb', attr:'0d9488', escape:'d97706' },
       colors: {
-        'editor.background':'#f7fcf4','editor.foreground':'#14291f',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#14291f',
         'editorLineNumber.foreground':'#789e87','editorLineNumber.activeForeground':'#047857',
         'editor.lineHighlightBackground':'#e1f0dc44','editorCursor.foreground':'#047857',
         'editor.selectionBackground':'#34d39938','editor.selectionHighlightBackground':'#34d39922',
@@ -176,7 +176,7 @@
              param:'93c5fd', constant:'fcd34d', operator:'67e8f9', regexp:'6ee7b7',
              tag:'38bdf8', attr:'a78bfa', escape:'fcd34d' },
       colors: {
-        'editor.background':'#0c2230','editor.foreground':'#e3f5fb',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#e3f5fb',
         'editorLineNumber.foreground':'#486577','editorLineNumber.activeForeground':'#46c8d8',
         'editor.lineHighlightBackground':'#102c3e55','editorCursor.foreground':'#46c8d8',
         'editor.selectionBackground':'#46c8d833','editor.selectionHighlightBackground':'#46c8d81f',
@@ -190,7 +190,7 @@
              param:'38302b', constant:'d97706', operator:'ea580c', regexp:'b91c1c',
              tag:'0369a1', attr:'7c3aed', escape:'d97706' },
       colors: {
-        'editor.background':'#fbf8f1','editor.foreground':'#1c1917',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#1c1917',
         'editorLineNumber.foreground':'#968a7c','editorLineNumber.activeForeground':'#c2410c',
         'editor.lineHighlightBackground':'#eee4d044','editorCursor.foreground':'#c2410c',
         'editor.selectionBackground':'#fb923c38','editor.selectionHighlightBackground':'#fb923c22',
@@ -204,7 +204,7 @@
              param:'d8dee9', constant:'b48ead', operator:'81a1c1', regexp:'ebcb8b',
              tag:'8fbcbb', attr:'88c0d0', escape:'ebcb8b' },
       colors: {
-        'editor.background':'#2e3440','editor.foreground':'#eceff4',
+        'editor.background':'#00000000','editorGutter.background':'#00000000','editor.foreground':'#eceff4',
         'editorLineNumber.foreground':'#4c566a','editorLineNumber.activeForeground':'#88c0d0',
         'editor.lineHighlightBackground':'#3b425255','editorCursor.foreground':'#88c0d0',
         'editor.selectionBackground':'#88c0d033','editor.selectionHighlightBackground':'#88c0d01f',
