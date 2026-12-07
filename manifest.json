@@ -106,7 +106,7 @@
    "side_panel": {
       "default_path": "src/popup.html"
    },
-   "version": "3.9.1",
+   "version": "3.11",
    "web_accessible_resources": [
       {
          "matches": [

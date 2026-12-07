@@ -2889,11 +2889,12 @@ body {
   background: rgba(9, 10, 16, 0.96);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  margin-top: auto;
-  padding: 5px 0 2px;
+  margin: auto -14px -12px;
+  width: calc(100% + 28px);
+  box-sizing: border-box;
+  padding: 6px 14px 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  height: 24px;
-  min-height: 24px;
+  min-height: 28px;
   display: flex;
   align-items: center;
   flex-shrink: 0;
