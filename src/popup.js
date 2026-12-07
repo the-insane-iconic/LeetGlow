@@ -197,10 +197,7 @@ async function renderWallpaperGrid() {
 
   const res = await chrome.storage.local.get(['lcAnime', 'lcAnimeArt']);
   const cfg = res.lcAnime || {};
-  const isLive = cfg.sceneMode === 'live' && cfg.liveWallpaper;
-  const activeId = isLive
-    ? (cfg.liveWallpaper && cfg.liveWallpaper.id)
-    : ((cfg.staticWallpaper && cfg.staticWallpaper.id) || cfg.scene || globalThis.LCTS_SCENE_DEFAULT);
+  const activeId = cfg.scene || globalThis.LCTS_SCENE_DEFAULT;
 
   let items = [];
 
@@ -214,38 +211,7 @@ async function renderWallpaperGrid() {
     });
   }
 
-  // 2. Wallpapers from Supabase storage bucket (videos -> live, images -> static)
-  if (globalThis.LCTSLiveWallpapers && globalThis.LCTSLiveWallpapers.getAll) {
-    try {
-      const bucketList = await globalThis.LCTSLiveWallpapers.getAll();
-      bucketList.forEach(w => {
-        if (w.isLive) {
-          items.push({
-            id: w.id,
-            name: w.name,
-            thumb: w.thumbUrl || (w.thumb ? chrome.runtime.getURL(w.thumb) : ''),
-            isLive: true,
-            liveData: w
-          });
-        } else {
-          // Static wallpaper uploaded to bucket
-          items.push({
-            id: w.id,
-            name: w.name,
-            thumb: w.thumbUrl || w.imageUrl,
-            imageUrl: w.imageUrl,
-            isLive: false,
-            isSupabase: true,
-            bucketData: w
-          });
-        }
-      });
-    } catch (e) {
-      /* fallback to local scenes if remote bucket is offline */
-    }
-  }
-
-  // 3. Preset scenes from globalThis.LCTS_SCENES (local to extension)
+  // 2. Preset scenes from globalThis.LCTS_SCENES (local to extension)
   const scenes = globalThis.LCTS_SCENES || {};
   Object.entries(scenes).forEach(([sceneId, s]) => {
     items.push({
@@ -275,39 +241,14 @@ async function renderWallpaperGrid() {
       b.style.backgroundImage = `url("${item.thumb}")`;
     }
 
-    if (!item.thumb && item.isLive && globalThis.LCTSLiveWallpapers && globalThis.LCTSLiveWallpapers.getThumbnail) {
-      globalThis.LCTSLiveWallpapers.getThumbnail(item.liveData).then(tUrl => {
-        if (tUrl) b.style.backgroundImage = `url("${tUrl}")`;
-      }).catch(() => { });
-    }
-
-    let badgeHTML = '';
-    if (item.isLive) {
-      badgeHTML = '<span class="wp-live-badge"><span class="wp-live-dot"></span> LIVE</span><span class="wp-spinner" aria-hidden="true"></span>';
-    }
-
     b.innerHTML = `
-      ${badgeHTML}
       <span class="wp-check">${CHECK}</span>
       <span class="wp-name">${item.name}</span>
     `;
 
     b.addEventListener('click', async (e) => {
       e.stopPropagation();
-
-      if (item.isLive) b.classList.add('is-loading');
-      try {
-        if (item.isLive && item.liveData && item.liveData.videoUrl && globalThis.LCTSLiveWallpapers && globalThis.LCTSLiveWallpapers.downloadAndCache) {
-          try {
-            await globalThis.LCTSLiveWallpapers.downloadAndCache(item.liveData.videoUrl);
-          } catch (cacheErr) {
-            /* fall back to direct streaming if precache is unavailable */
-          }
-        }
-        await selectWallpaper(item);
-      } finally {
-        b.classList.remove('is-loading');
-      }
+      await selectWallpaper(item);
     });
 
     box.appendChild(b);
@@ -319,32 +260,11 @@ async function selectWallpaper(item) {
   const res = await chrome.storage.local.get(['lcAnime']);
   const cfg = res.lcAnime || {};
 
-  if (item.isLive) {
-    cfg.sceneMode = 'live';
-    cfg.liveWallpaper = item.liveData;
-    delete cfg.staticWallpaper;
-    const themeId = (item.liveData && item.liveData.themeId) || (cfg.scene && cfg.scene !== 'neon-rain' ? cfg.scene : null) || 'golden-hour';
-    cfg.scene = themeId;
-    cfg.arcScenes = Object.assign({}, cfg.arcScenes || {}, {
-      easy: themeId,
-      medium: themeId,
-      hard: themeId
-    });
-  } else if (item.isCustom) {
+  if (item.isCustom) {
     cfg.sceneMode = 'static';
     cfg.scene = 'custom';
     delete cfg.staticWallpaper;
     delete cfg.liveWallpaper;
-  } else if (item.isSupabase && !item.isLive && item.bucketData) {
-    cfg.sceneMode = 'static';
-    cfg.scene = item.id;
-    cfg.staticWallpaper = item.bucketData;
-    delete cfg.liveWallpaper;
-    cfg.arcScenes = Object.assign({}, cfg.arcScenes || {}, {
-      easy: item.id,
-      medium: item.id,
-      hard: item.id
-    });
   } else {
     cfg.sceneMode = 'static';
     cfg.scene = item.id;
@@ -772,15 +692,7 @@ function paintAnimeCard(preview) {
         const arcs = !custom && (cfg.arcs !== undefined ? !!cfg.arcs : !cfg.scene);
 
         let urls, inkFrom;
-        const isLive = cfg.sceneMode === 'live' && cfg.liveWallpaper;
-        if (isLive) {
-          const liveThumb = cfg.liveWallpaper.thumbUrl || (cfg.liveWallpaper.thumb && chrome.runtime?.id ? chrome.runtime.getURL(cfg.liveWallpaper.thumb) : thumb(cfg.scene));
-          urls = [liveThumb];
-          inkFrom = cfg.liveWallpaper.themeId || cfg.scene || DEF;
-        } else if (cfg.staticWallpaper && cfg.staticWallpaper.imageUrl) {
-          urls = [cfg.staticWallpaper.thumbUrl || cfg.staticWallpaper.imageUrl];
-          inkFrom = cfg.staticWallpaper.themeId || DEF;
-        } else if (custom) { urls = [res.lcAnimeArt.blur]; inkFrom = 'custom'; }
+        if (custom) { urls = [res.lcAnimeArt.blur]; inkFrom = 'custom'; }
         else if (arcs) {
           const pick = (d) => (scenes[(cfg.arcScenes || {})[d]] ? cfg.arcScenes[d] : ARC[d]);
           const ids = ['easy', 'medium', 'hard'].map(pick);
@@ -811,16 +723,6 @@ function paintAnimeCard(preview) {
           if (urls[0]) {
             preview.style.setProperty('--pv-scene', `url("${urls[0]}")`);
           }
-        }
-
-        if (isLive && (!cfg.liveWallpaper.thumbUrl && !urls[0]) && globalThis.LCTSLiveWallpapers && globalThis.LCTSLiveWallpapers.getThumbnail) {
-          globalThis.LCTSLiveWallpapers.getThumbnail(cfg.liveWallpaper).then(tUrl => {
-            if (!chrome.runtime?.id || !preview || !preview.style) return;
-            if (tUrl) {
-              preview.style.backgroundImage = '';
-              preview.style.setProperty('--pv-scene', `url("${tUrl}")`);
-            }
-          }).catch(() => { });
         }
       } catch (e) {}
     });
@@ -912,11 +814,10 @@ document.addEventListener('keydown', (e) => {
   choose(next.dataset.id);
 });
 
-/* Tab navigation: Themes / Customize / My Space */
+/* Tab navigation: Themes / Customize */
 const tabButtons = [
   { btn: document.getElementById('tab-themes'), view: document.getElementById('view-themes') },
-  { btn: document.getElementById('tab-customize'), view: document.getElementById('view-customize') },
-  { btn: document.getElementById('tab-myspace'), view: document.getElementById('view-myspace') }
+  { btn: document.getElementById('tab-customize'), view: document.getElementById('view-customize') }
 ];
 
 function updateSliderFill(slider) {
@@ -938,9 +839,6 @@ function switchTab(targetId) {
     if (isActive) {
       view.removeAttribute('hidden');
       view.classList.add('active');
-      if (btn.id === 'tab-myspace' && window.LeetGlowMySpace) {
-        window.LeetGlowMySpace.render();
-      }
     } else {
       view.setAttribute('hidden', '');
       view.classList.remove('active');
@@ -955,24 +853,6 @@ tabButtons.forEach(({ btn }) => {
 
 // Set default active tab
 if (document.body) document.body.dataset.activeTab = 'tab-themes';
-
-// Auto-switch tab if requested via invite link or background message (?glowroom=GLOW-XXXX)
-try {
-  chrome.storage.local.get(['msAutoOpenTab'], (res) => {
-    if (res && res.msAutoOpenTab) {
-      chrome.storage.local.remove(['msAutoOpenTab']);
-      switchTab(res.msAutoOpenTab);
-    }
-  });
-
-  chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === 'local' && changes.msAutoOpenTab && changes.msAutoOpenTab.newValue) {
-      const tabId = changes.msAutoOpenTab.newValue;
-      chrome.storage.local.remove(['msAutoOpenTab']);
-      switchTab(tabId);
-    }
-  });
-} catch (e) {}
 
 /* Color Palette Selector */
 const paletteGrid = document.getElementById('colorPaletteGrid');

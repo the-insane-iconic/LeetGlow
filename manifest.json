@@ -95,12 +95,6 @@
       "32": "icons/icon32.png",
       "48": "icons/icon48.png"
    },
-   "host_permissions": [
-      "https://kxtdvzyftfhryvbpbohb.supabase.co/*",
-      "https://cryo-byte-default-rtdb.firebaseio.com/*",
-      "https://identitytoolkit.googleapis.com/*",
-      "https://securetoken.googleapis.com/*"
-   ],
    "manifest_version": 3,
    "name": "LeetGlow – Aesthetic LeetCode Themes, Clean Animations & Focus Tools",
    "permissions": [

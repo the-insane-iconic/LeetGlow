@@ -64,22 +64,6 @@ body {
   overscroll-behavior: contain;
 }
 
-/* My Space view viewport containment:
-   Locks outer scrolling so bottom navigation and footer stay permanently pinned,
-   allowing only internal lists (Leaderboard Top 20, Members list) to scroll */
-body[data-active-tab="tab-myspace"] {
-  height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
-  padding: 14px 14px 6px;
-}
-
-html:has(body[data-active-tab="tab-myspace"]) {
-  height: 100vh;
-  max-height: 100vh;
-  overflow: hidden;
-}
-
 /* sleek sidebar scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -422,18 +406,7 @@ html:has(body[data-active-tab="tab-myspace"]) {
   padding-bottom: 4px;
 }
 
-#view-myspace {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  padding-bottom: 0;
-}
-
-#view-customize .panel-card,
-#view-myspace .panel-card {
+#view-customize .panel-card {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -447,23 +420,20 @@ html:has(body[data-active-tab="tab-myspace"]) {
     transform .2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#view-customize .panel-card:hover,
-#view-myspace .panel-card:hover {
+#view-customize .panel-card:hover {
   border-color: #cbd5e1;
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), 0 0 16px rgba(255, 255, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
-#view-customize .panel-card-head,
-#view-myspace .panel-card-head {
+#view-customize .panel-card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-#view-customize .panel-card-head h3,
-#view-myspace .panel-card-head h3 {
+#view-customize .panel-card-head h3 {
   font-size: 13.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -472,23 +442,20 @@ html:has(body[data-active-tab="tab-myspace"]) {
   line-height: 1.25;
 }
 
-#view-customize .panel-card-sub,
-#view-myspace .panel-card-sub {
+#view-customize .panel-card-sub {
   margin-top: 2px;
   font-size: 11.5px;
   color: #64748b;
   line-height: 1.4;
 }
 
-#view-customize .card-icon-title,
-#view-myspace .card-icon-title {
+#view-customize .card-icon-title {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-#view-customize .card-icon-wrap,
-#view-myspace .card-icon-wrap {
+#view-customize .card-icon-wrap {
   width: 32px;
   height: 32px;
   border-radius: 10px;
@@ -501,22 +468,19 @@ html:has(body[data-active-tab="tab-myspace"]) {
   flex-shrink: 0;
 }
 
-#view-customize .card-icon-wrap .card-icon,
-#view-myspace .card-icon-wrap .card-icon {
+#view-customize .card-icon-wrap .card-icon {
   width: 17px;
   height: 17px;
   color: #db2777;
 }
 
-#view-customize .studio-icon-wrap,
-#view-myspace .studio-icon-wrap {
+#view-customize .studio-icon-wrap {
   background: #fdf4ff;
   border-color: #f0abfc;
   color: #9333ea;
 }
 
-#view-customize .studio-icon-wrap .card-icon,
-#view-myspace .studio-icon-wrap .card-icon {
+#view-customize .studio-icon-wrap .card-icon {
   color: #9333ea;
 }
 
@@ -957,15 +921,13 @@ html:has(body[data-active-tab="tab-myspace"]) {
   gap: 14px;
 }
 
-#view-customize .studio-icon-wrap,
-#view-myspace .studio-icon-wrap {
+#view-customize .studio-icon-wrap {
   background: #fdf4ff;
   border-color: #f0abfc;
   color: #9333ea;
 }
 
-#view-customize .studio-icon-wrap .card-icon,
-#view-myspace .studio-icon-wrap .card-icon {
+#view-customize .studio-icon-wrap .card-icon {
   color: #9333ea;
 }
 
@@ -3236,49 +3198,6 @@ html:has(body[data-active-tab="tab-myspace"]) {
   border-radius: 50%;
   background: #a855f7;
   box-shadow: 0 0 6px #c084fc;
-}
-
-.myspace-head-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.myspace-upload-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5.5px 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
-  color: #ffffff;
-  font-family: var(--font-ui);
-  font-size: 11.5px;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.35);
-  transition: all .16s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
-}
-
-.myspace-upload-btn:hover {
-  background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
-  box-shadow: 0 4px 14px rgba(236, 72, 153, 0.5);
-  transform: translateY(-0.5px);
-}
-
-.myspace-upload-btn:active {
-  transform: scale(0.97);
-}
-
-.myspace-upload-btn svg {
-  flex-shrink: 0;
-}
-
-.panel-card.myspace-card.dragover {
-  border-color: #ec4899;
-  box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.2), 0 8px 24px rgba(244, 114, 182, 0.25);
 }
 
 .custom-wallpaper-add-card {

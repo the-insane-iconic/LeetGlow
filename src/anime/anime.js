@@ -383,25 +383,7 @@ html[data-lc-focus] .lc-anime-live-video {
       const alpha = customAlpha(res);
       const cfg = res.lcAnime || {};
 
-      // Check if user has active live wallpaper
-      if (cfg.sceneMode === 'live' && cfg.liveWallpaper && cfg.liveWallpaper.videoUrl) {
-        let videoUrl = cfg.liveWallpaper.videoUrl;
-        // Auto-repair any stale blob: URLs that may have been saved by legacy code
-        if (videoUrl.startsWith('blob:')) {
-          if (cfg.liveWallpaper.originalUrl) {
-            videoUrl = cfg.liveWallpaper.originalUrl;
-          } else if (cfg.liveWallpaper.id && cfg.liveWallpaper.id.startsWith('supabase-')) {
-            const baseName = cfg.liveWallpaper.id.replace('supabase-', '');
-            const sbBase = (globalThis.LEETGLOW_CONFIG && globalThis.LEETGLOW_CONFIG.SUPABASE_URL) || '';
-            if (sbBase) {
-              videoUrl = `${sbBase}/storage/v1/object/public/livewallpaper/${baseName}.mov`;
-            }
-          }
-        }
-        updateLiveVideo(videoUrl, cfg.liveWallpaper.thumbUrl);
-      } else {
-        updateLiveVideo(null);
-      }
+      updateLiveVideo(null);
 
       if (cfg.scene !== 'custom') {
         /* a revisited problem's difficulty is cached, so wait for that cache
